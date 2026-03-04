@@ -1,0 +1,33 @@
+name: Fetch Cortex XDR Agent
+
+on:
+  workflow_call:
+    outputs:
+      artifact-name:
+        description: "The name of the uploaded artifact"
+        value: cortex-installer
+    secrets:
+      XDR_API_URL: { required: true }
+      AUTH_ID: { required: true }
+      AUTH_TOKEN: { required: true }
+
+jobs:
+  fetch-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Agent Installer
+        env:
+          XDR_API_URL: ${{ secrets.XDR_API_URL }}
+          AUTH_ID: ${{ secrets.AUTH_ID }}
+          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
+        run: |
+          # [Insert the Bash Script from the previous response here]
+          # Ensure the script ends with:
+          # curl ... --output ./cortex_agent.sh
+          
+      - name: Upload Installer as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cortex-installer
+          path: ./cortex_agent.sh
+          retention-days: 1
